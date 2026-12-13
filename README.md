@@ -72,3 +72,9 @@ julia --project=. -e 'using Pkg; Pkg.test()'
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for fast tests and the documentation build.
+
+## Citation and license
+
+If you use Opath.jl in your research, please [cite the software](CITATION.cff).
+
+Copyright © 2026 Zilong Wang. Released under the [MIT License](LICENSE).
