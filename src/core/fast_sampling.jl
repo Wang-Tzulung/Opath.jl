@@ -1,0 +1,7 @@
+include("afqmc/fields.jl")
+include("afqmc/workspaces.jl")
+include("afqmc/propagation.jl")
+include("afqmc/driver.jl")
+include("thermal/gaussian_cv.jl")
+include("thermal/static_path.jl")
+include("thermal/small_p.jl")

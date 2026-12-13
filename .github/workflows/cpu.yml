@@ -1,0 +1,55 @@
+name: CPU
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  JULIA_NUM_THREADS: '2'
+  OPENBLAS_NUM_THREADS: '1'
+  JULIA_LOAD_PATH: '@:@stdlib'
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        julia: ['1.10', '1.12']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: ${{ matrix.julia }}
+      - name: Check the method catalogs and analytic example
+        run: |
+          julia --startup-file=no --project=. scripts/check_catalog.jl
+          julia --startup-file=no --project=. examples/hubbard_dimer.jl
+      - name: Run the package tests
+        env:
+          OPATH_TEST_PROFILE: ${{ (matrix.julia == '1.12' || github.event_name == 'workflow_dispatch') && 'full' || 'fast' }}
+        run: julia --startup-file=no --project=. -e 'using Pkg; Pkg.test()'
+      - name: Verify sampling examples
+        if: matrix.julia == '1.12'
+        run: julia --startup-file=no --project=. -e 'foreach(include, ARGS)' examples/thermal.jl examples/afqmc.jl examples/differential.jl
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.12'
+      - name: Build both languages
+        run: |
+          julia --startup-file=no --project=docs -e 'using Pkg; Pkg.instantiate()'
+          julia --startup-file=no --project=docs docs/make.jl
+          python3 scripts/check_site.py

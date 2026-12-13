@@ -1,0 +1,33 @@
+#documenter {font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#documenter .docs-sidebar .docs-package-name {letter-spacing:-.035em}
+#documenter .docs-sidebar .docs-package-name a::before {
+  content:"";display:inline-block;width:.58em;height:.58em;border:.12em solid #149486;
+  border-radius:50%;box-shadow:.27em 0 #e7924a;margin-right:.48em
+}
+#documenter .docs-sidebar .docs-menu {font-size:.94rem;line-height:1.55}
+#documenter .docs-sidebar .tocitem {padding-block:.48rem}
+#documenter .docs-sidebar li.is-active>a {box-shadow:inset 3px 0 #109386}
+#documenter .docs-main .content {max-width:55rem;margin-inline:auto;line-height:1.75;padding-bottom:3rem}
+#documenter .content h1 {font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.22;letter-spacing:-.035em}
+#documenter .content h2 {font-size:1.38rem;line-height:1.32;margin-top:2rem}
+#documenter .content h3 {font-size:1.13rem}
+#documenter .content p, #documenter .content li {max-width:76ch}
+#documenter .content a:not([class]) {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#documenter .content pre {border-radius:8px;line-height:1.6;font-size:.91rem}
+#documenter .content table {font-size:.94rem}
+#documenter .content table td,#documenter .content table th {padding:.68em .85em;vertical-align:top}
+#documenter .content .docstring {margin-block:1.2rem}
+#documenter .content .docstring-header {overflow-wrap:anywhere}
+#documenter .docs-right a[hreflang] {font-weight:600;margin-inline:6px;border-radius:5px}
+#documenter .docs-right a.opath-home {font-size:.85rem;white-space:nowrap;color:inherit}
+#documenter .docs-right {align-items:center}
+html[lang=zh] #documenter .docs-main .content {line-height:1.92}
+html[lang=zh] #documenter .content h1 {letter-spacing:.01em}
+html[lang=zh] #documenter .content p {max-width:43em}
+@media(max-width:700px) {
+  #documenter .content table {display:block;overflow-x:auto}
+  #documenter .content h1 {overflow-wrap:anywhere}
+  #documenter .docs-right a.opath-home {display:none}
+  #documenter .docs-main .content {padding-inline:1.1rem}
+  #documenter .content pre {font-size:.83rem}
+}
